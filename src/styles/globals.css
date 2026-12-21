@@ -1,0 +1,118 @@
+@import "./tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-app);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    zoom: var(--ui-scale, 1);
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-subtle);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
+}
+
+/* Precision thin scrollbars for high-density IDE panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272c;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #383840;
+}
+
+/* Resizable panel handles */
+.ab-resize-handle-h {
+  width: 1px;
+  background-color: var(--border-subtle);
+  position: relative;
+  transition: background-color var(--transition-fast);
+  cursor: col-resize;
+}
+
+.ab-resize-handle-h::after {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+  z-index: 20;
+}
+
+.ab-resize-handle-h:hover,
+.ab-resize-handle-h[data-resize-handle-active] {
+  background-color: var(--accent);
+}
+
+.ab-resize-handle-v {
+  height: 1px;
+  background-color: var(--border-subtle);
+  position: relative;
+  transition: background-color var(--transition-fast);
+  cursor: row-resize;
+}
+
+.ab-resize-handle-v::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+  z-index: 20;
+}
+
+.ab-resize-handle-v:hover,
+.ab-resize-handle-v[data-resize-handle-active] {
+  background-color: var(--accent);
+}
+
+/* Indeterminate clean rounded particle waveform (never represents fabricated percentage) */
+@keyframes ab-waveform-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+.ab-wave-bar {
+  transform-origin: center;
+  animation: ab-waveform-pulse 1.1s ease-in-out infinite;
+}

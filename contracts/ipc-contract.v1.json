@@ -1,0 +1,423 @@
+{
+  "contractVersion": "1.9.0",
+  "application": "Antibits",
+  "phase": 9,
+  "transport": "tauri-ipc-v2",
+  "securityPolicy": {
+    "arbitraryShellExecution": false,
+    "autoExecuteImportedBinaries": false,
+    "localOnlyByDefault": true,
+    "unrestrictedFullDiskScan": false,
+    "autoReinstallVerifiedTools": false,
+    "autoDownloadAiModels": false,
+    "aiShellAccess": false,
+    "credentialsInProjectManifests": false,
+    "preserveOriginalInputFiles": true,
+    "modifyExistingReaEngine": false,
+    "privilegeEscalationBypass": false,
+    "untrustedArtifactIsolation": true,
+    "simulatePauseOrProgress": false,
+    "unverifiedPackagesAllowed": false,
+    "defaultElevatedApplication": false
+  },
+  "events": [
+    {
+      "name": "discovery://progress",
+      "direction": "backend->frontend",
+      "description": "Emits real probe step completion updates during system detection and tool discovery."
+    },
+    {
+      "name": "engine://run-event",
+      "direction": "backend->frontend",
+      "description": "Emits ordered, sequence-numbered, deduplicated status events during controlled read-only engine operations."
+    },
+    {
+      "name": "job://updated",
+      "direction": "backend->frontend",
+      "description": "Emits persisted pipeline job and stage transition snapshots in real time without fabricated progress percentages."
+    },
+    {
+      "name": "job://log",
+      "direction": "backend->frontend",
+      "description": "Emits ordered, sequence-numbered structured per-job log entries."
+    },
+    {
+      "name": "ai://stream-chunk",
+      "direction": "backend->frontend",
+      "description": "Streams real incremental local Ollama token chunks and final measured token/duration telemetry."
+    },
+    {
+      "name": "dependency://progress",
+      "direction": "backend->frontend",
+      "description": "Emits real per-component dependency preflight, integrity verification, installation, elevation, and partial-failure updates."
+    }
+  ],
+  "commands": {
+    "implementedPhase1": [
+      "get_app_metadata",
+      "get_settings",
+      "save_settings",
+      "reset_settings",
+      "get_workspace_layout",
+      "save_workspace_layout",
+      "inspect_import_path",
+      "get_system_metrics",
+      "get_engine_status",
+      "get_diagnostic_logs",
+      "open_github_repository"
+    ],
+    "implementedPhase2": [
+      "get_onboarding_state",
+      "complete_onboarding",
+      "reset_onboarding",
+      "get_cached_discovery",
+      "run_system_detection",
+      "run_tool_discovery",
+      "cancel_discovery",
+      "verify_tool",
+      "locate_tool_installation",
+      "clear_tool_override",
+      "repair_tool_integration",
+      "get_tool_diagnostic_report",
+      "compute_setup_plan"
+    ],
+    "implementedPhase3": [
+      "list_recent_projects",
+      "remove_recent_project",
+      "create_project",
+      "open_project",
+      "save_project",
+      "save_project_as",
+      "rename_project",
+      "duplicate_project_config",
+      "export_project_metadata",
+      "add_project_input",
+      "remove_project_input",
+      "relocate_project_input",
+      "verify_project_inputs",
+      "enumerate_project_directory",
+      "cancel_directory_enumeration",
+      "read_safe_text_preview"
+    ],
+    "implementedPhase4": [
+      {
+        "name": "get_cached_engine_state",
+        "direction": "frontend->backend",
+        "description": "Returns the last cached engine health report and discovered capabilities from SQLite for instant startup and offline mode."
+      },
+      {
+        "name": "check_engine_health",
+        "direction": "frontend->backend",
+        "description": "Runs a read-only, fixed-argv WSL2 health, version, adapter, and toolchain probe against REA Controller and REA Autopilot V2."
+      },
+      {
+        "name": "discover_engine_capabilities",
+        "direction": "frontend->backend",
+        "description": "Discovers live engine capabilities and honestly classifies read-only vs gated Phase 5 operations."
+      },
+      {
+        "name": "list_existing_rea_artifacts",
+        "direction": "frontend->backend",
+        "description": "Lists existing read-only REA artifacts and reports from Windows sandbox, WSL REA autopilot directories, and persisted Antibits runs."
+      },
+      {
+        "name": "read_rea_artifact",
+        "direction": "frontend->backend",
+        "description": "Reads an allowlisted REA artifact or persisted run report strictly read-only (bounded 256 KB, treated as untrusted data)."
+      },
+      {
+        "name": "export_rea_artifact",
+        "direction": "frontend->backend",
+        "description": "Atomically exports a viewed REA report or Phase 4 run output to a user-selected Windows destination path."
+      },
+      {
+        "name": "list_operation_presets",
+        "direction": "frontend->backend",
+        "description": "Lists saved operation configuration presets from SQLite."
+      },
+      {
+        "name": "save_operation_preset",
+        "direction": "frontend->backend",
+        "description": "Creates or updates a validated operation configuration preset in SQLite."
+      },
+      {
+        "name": "delete_operation_preset",
+        "direction": "frontend->backend",
+        "description": "Deletes a user-created operation preset from SQLite."
+      },
+      {
+        "name": "build_operation_plan",
+        "direction": "frontend->backend",
+        "description": "Generates a validated pre-execution plan for Recommended, Custom, or Preset modes showing tools, dependencies, permissions, and isolation."
+      },
+      {
+        "name": "execute_readonly_operation",
+        "direction": "frontend->backend",
+        "description": "Executes whitelisted read-only REA workflows with duplicate-submission prevention, timeouts, cancellation, correlation IDs, and SQLite run persistence."
+      },
+      {
+        "name": "cancel_engine_operation",
+        "direction": "frontend->backend",
+        "description": "Signals cooperative cancellation to terminate an active read-only engine operation."
+      },
+      {
+        "name": "list_engine_runs",
+        "direction": "frontend->backend",
+        "description": "Lists persisted read-only engine execution runs from SQLite (accessible in offline mode)."
+      }
+    ],
+    "implementedPhase5": [
+      {
+        "name": "submit_pipeline_job",
+        "direction": "frontend->backend",
+        "description": "Persists a validated multi-stage job with duplicate-submission prevention; enters waiting_for_approval when approval is required or starts execution immediately."
+      },
+      {
+        "name": "approve_and_start_job",
+        "direction": "frontend->backend",
+        "description": "Records explicit user approval on a waiting_for_approval job and dispatches stage-by-stage execution."
+      },
+      {
+        "name": "stop_pipeline_job",
+        "direction": "frontend->backend",
+        "description": "Cooperatively cancels an active job, terminating its WSL child process and persisting cancelled state."
+      },
+      {
+        "name": "retry_pipeline_job",
+        "direction": "frontend->backend",
+        "description": "Creates a recovery retry from stage 0 or from the failed/interrupted stage using verified checkpoints."
+      },
+      {
+        "name": "resume_job_from_checkpoint",
+        "direction": "frontend->backend",
+        "description": "Resumes a failed, cancelled, or interrupted job from a verified SQLite stage checkpoint, skipping already-completed stages honestly."
+      },
+      {
+        "name": "list_pipeline_jobs",
+        "direction": "frontend->backend",
+        "description": "Lists persisted pipeline jobs including interrupted jobs detected during startup recovery."
+      },
+      {
+        "name": "get_pipeline_job",
+        "direction": "frontend->backend",
+        "description": "Retrieves full stage-by-stage details, control capability flags, and checkpoints for a single job."
+      },
+      {
+        "name": "get_job_logs",
+        "direction": "frontend->backend",
+        "description": "Returns paginated structured per-job execution logs from SQLite without loading unbounded logs into memory."
+      },
+      {
+        "name": "list_job_checkpoints",
+        "direction": "frontend->backend",
+        "description": "Lists both persisted Antibits pipeline checkpoints and live read-only REA workspace job_state.json checkpoints."
+      },
+      {
+        "name": "prepare_close_with_active_jobs",
+        "direction": "frontend->backend",
+        "description": "Safely cancels or marks interrupted all active jobs with resumable checkpoints before closing Antibits."
+      }
+    ],
+    "implementedPhase6": [
+      {
+        "name": "detect_ai_runtime",
+        "direction": "frontend->backend",
+        "description": "Probes local Ollama runtime availability, version, and installed models strictly over loopback without installing models."
+      },
+      {
+        "name": "get_ai_model_details",
+        "direction": "frontend->backend",
+        "description": "Queries local Ollama /api/show for model capabilities, quantization, and context window length."
+      },
+      {
+        "name": "list_ai_conversations",
+        "direction": "frontend->backend",
+        "description": "Lists locally persisted AI Assistant conversations from SQLite."
+      },
+      {
+        "name": "create_ai_conversation",
+        "direction": "frontend->backend",
+        "description": "Creates a new SQLite-persisted local AI conversation optionally bound to the active project."
+      },
+      {
+        "name": "get_ai_conversation",
+        "direction": "frontend->backend",
+        "description": "Retrieves conversation messages, token telemetry, and validated action proposals from SQLite."
+      },
+      {
+        "name": "delete_ai_conversation",
+        "direction": "frontend->backend",
+        "description": "Deletes a local AI conversation and its cascaded messages/proposals from SQLite."
+      },
+      {
+        "name": "send_ai_message",
+        "direction": "frontend->backend",
+        "description": "Sends a prompt with untrusted-data-wrapped project/file/report attachments to local Ollama, streams response chunks, and extracts strictly validated non-shell action proposals."
+      },
+      {
+        "name": "stop_ai_generation",
+        "direction": "frontend->backend",
+        "description": "Signals cooperative cancellation to abort an active local Ollama streaming generation cleanly."
+      },
+      {
+        "name": "resolve_ai_action_proposal",
+        "direction": "frontend->backend",
+        "description": "Persists explicit user approval or decline of an AI-proposed action without ever auto-executing unapproved commands."
+      }
+    ],
+    "implementedPhase7": [
+      {
+        "name": "get_trusted_package_catalog",
+        "direction": "frontend->backend",
+        "description": "Returns the compiled-in allowlist of trusted official package sources, publishers, elevation policies, and integrity mechanisms."
+      },
+      {
+        "name": "preview_dependency_plan",
+        "direction": "frontend->backend",
+        "description": "Computes a dependency-ordered Recommended, Custom, or Use Existing plan with free-disk-space verification, never-reinstall protection, and live official winget/APT metadata probing."
+      },
+      {
+        "name": "execute_dependency_plan",
+        "direction": "frontend->backend",
+        "description": "Executes an explicitly approved dependency plan with SHA-256/GPG verification, least-privilege elevation checks, cooperative cancellation, partial-failure dependency isolation, and SQLite persistence."
+      },
+      {
+        "name": "cancel_dependency_run",
+        "direction": "frontend->backend",
+        "description": "Signals cooperative cancellation to stop an active dependency installation cleanly and remove staging directories."
+      },
+      {
+        "name": "run_tool_repair_workflow",
+        "direction": "frontend->backend",
+        "description": "Runs a multi-step non-destructive repair and verification workflow (stale override cleanup, Authenticode signature check, prerequisite chain check, live integration probe, and audit persistence)."
+      },
+      {
+        "name": "list_dependency_runs",
+        "direction": "frontend->backend",
+        "description": "Lists persisted dependency installation and repair workflow audit runs from SQLite."
+      },
+      {
+        "name": "get_dependency_run",
+        "direction": "frontend->backend",
+        "description": "Retrieves full per-component details, integrity verification statuses, and recovery actions for a persisted dependency run."
+      }
+    ],
+    "implementedPhase85": [
+      {
+        "name": "analyze_binary_math",
+        "direction": "frontend->backend",
+        "description": "Runs pure-Rust offline mathematical binary inspection (Shannon entropy, sliding-window entropy curve, Chi-Square uniformity, lag-1 autocorrelation, Monte Carlo Pi, zero-unsafe PE32/PE32+ sections, exploit mitigations, PE checksum, ImpHash, exports/imports, overlay & WinVerifyTrust Authenticode)."
+      },
+      {
+        "name": "compare_binaries_math",
+        "direction": "frontend->backend",
+        "description": "Computes structural binary similarity using 64-hash 4-byte k-gram MinHash Jaccard, 256-dim byte-histogram Cosine similarity, per-section entropy deltas, and PE import/export Jaccard overlap."
+      },
+      {
+        "name": "read_binary_hex_page",
+        "direction": "frontend->backend",
+        "description": "Reads a bounded seek-based hex and ASCII page (max 4 KB) without loading large binaries into memory."
+      },
+      {
+        "name": "extract_binary_strings",
+        "direction": "frontend->backend",
+        "description": "Extracts bounded ASCII and UTF-16LE printable strings with exact file offsets and substring filtering."
+      },
+      {
+        "name": "get_core_security_status",
+        "direction": "frontend->backend",
+        "description": "Returns SQLite schema version, PRAGMA quick_check status, Windows DPAPI vault availability, single-instance guard status, panic hook status, and cryptographic audit hash chain head."
+      },
+      {
+        "name": "verify_audit_chain",
+        "direction": "frontend->backend",
+        "description": "Recomputes every SHA-256 link from genesis to head across audit_hash_chain to verify zero row tampering."
+      },
+      {
+        "name": "run_retention_cleanup",
+        "direction": "frontend->backend",
+        "description": "Safely sweeps expired files inside Antibits-managed staging and crash-log directories using settings.workspace.retentionDays without touching user projects."
+      },
+      {
+        "name": "export_support_diagnostics",
+        "direction": "frontend->backend",
+        "description": "Atomically exports a redacted support diagnostics JSON bundle with SHA-256 checksum."
+      },
+      {
+        "name": "start_local_ollama",
+        "direction": "frontend->backend",
+        "description": "Explicitly starts an already-installed local Ollama daemon on loopback (127.0.0.1) on user request only; never installs or downloads models."
+      }
+    ],
+    "implementedPhase86": [
+      {
+        "name": "fix_tool_one_click",
+        "direction": "frontend->backend",
+        "description": "Applies targeted one-click remediation for degraded tool health or unavailable/unintegrated tool bindings, and returns an explicit user-permission prompt with verified publisher/SHA-256 metadata before any download, setup, or scoped UAC/sudo elevation."
+      },
+      {
+        "name": "fix_all_tool_issues",
+        "direction": "frontend->backend",
+        "description": "Batch-remediates all currently degraded, unscanned, or unintegrated installed tools in dependency order (WSL2 first) in one click without ever silently downloading missing packages."
+      }
+    ],
+    "implementedPhase87CleanRoom": [
+      {
+        "name": "scan_installed_apps_registry",
+        "direction": "frontend->backend",
+        "description": "Performs a read-only native Win32 advapi32.dll scan of standard Uninstall and App Paths registry hives and persists a SHA-256 snapshot."
+      },
+      {
+        "name": "list_registry_snapshots",
+        "direction": "frontend->backend",
+        "description": "Lists persisted read-only registry footprint snapshots from SQLite v9."
+      },
+      {
+        "name": "diff_registry_footprint_snapshots",
+        "direction": "frontend->backend",
+        "description": "Computes added, removed, and modified installed application and App Path entries between two captured registry snapshots."
+      },
+      {
+        "name": "prepare_sandbox_trace_session",
+        "direction": "frontend->backend",
+        "description": "Generates a hardware-isolated Windows Sandbox .wsb behavioral trace bundle with Networking=Disable and Input=ReadOnly without executing on the host."
+      },
+      {
+        "name": "launch_sandbox_trace_session",
+        "direction": "frontend->backend",
+        "description": "Launches an explicitly user-approved Windows Sandbox .wsb trace session strictly inside WindowsSandbox.exe."
+      },
+      {
+        "name": "parse_sandbox_trace_output",
+        "direction": "frontend->backend",
+        "description": "Parses Sysinternals Procmon CSV or JSON trace exports into deduplicated lists of files read/written, DLLs loaded, and registry keys accessed."
+      },
+      {
+        "name": "list_sandbox_trace_sessions",
+        "direction": "frontend->backend",
+        "description": "Lists persisted Windows Sandbox behavioral trace sessions."
+      },
+      {
+        "name": "diff_sandbox_trace_sessions",
+        "direction": "frontend->backend",
+        "description": "Performs differential tracing between two parsed Sandbox trace sessions to isolate newly accessed files, DLLs, and registry keys."
+      },
+      {
+        "name": "generate_cleanroom_spec_and_scaffold",
+        "direction": "frontend->backend",
+        "description": "Wall-1/Wall-2 clean-room generator: produces CLEANROOM_SPEC.md, golden_tests.json, safe Wall-2 Local AI prompt, and an isolated Rust or C/CMake starter project without touching original files."
+      },
+      {
+        "name": "build_and_verify_cleanroom_workspace",
+        "direction": "frontend->backend",
+        "description": "Compiles an explicitly approved clean-room workspace using verified local Rust/Cargo or WSL2 MinGW-w64 compilers and computes pure-Rust structural equivalence against the untouched original."
+      },
+      {
+        "name": "list_cleanroom_workspaces",
+        "direction": "frontend->backend",
+        "description": "Lists persisted clean-room workspaces and their latest build/equivalence verification reports."
+      }
+    ],
+    "reservedFuturePhases": []
+  }
+}

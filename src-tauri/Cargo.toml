@@ -1,0 +1,36 @@
+[package]
+name = "antibits"
+version = "0.1.0"
+description = "Antibits — Standalone Desktop Workspace for Authorized Software Analysis, Diagnostics & Clean-Room Engineering"
+authors = ["PeerG"]
+license = "AGPL-3.0-only"
+repository = "https://github.com/avda-d-elaha/Antibits.git"
+homepage = "https://github.com/avda-d-elaha/Antibits"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "antibits_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time", "rt-multi-thread"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+directories = "5"
+sysinfo = "0.33"
+sha2 = "0.11"
+
+[dev-dependencies]
+tempfile = "3"

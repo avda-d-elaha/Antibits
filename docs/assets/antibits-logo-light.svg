@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" fill="none">
+  <rect width="640" height="220" rx="14" fill="#FFFFFF"/>
+  <g transform="translate(274, 20) scale(0.92)">
+    <path d="M50 2 L98 95 L55.5 79 L55.5 64.5 L67.5 69.5 L50 36.5 L32.5 69.5 L44.5 64.5 L44.5 79 L2 95 Z" fill="#12233D"/>
+    <text x="50" y="108" text-anchor="middle" fill="#12233D" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.4">1010101</text>
+  </g>
+  <g transform="translate(230, 174)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1">
+    <text x="0" y="0" fill="#12233D">Ant</text>
+    <rect x="80.5" y="-24.5" width="6.5" height="24.5" rx="1" fill="#12233D"/>
+    <circle cx="83.75" cy="-32.5" r="4.1" fill="#02C8A7"/>
+    <text x="93" y="0" fill="#12233D">b</text>
+    <rect x="125" y="-24.5" width="6.5" height="24.5" rx="1" fill="#12233D"/>
+    <circle cx="128.25" cy="-32.5" r="4.1" fill="#007BCB"/>
+    <text x="137" y="0" fill="#12233D">ts</text>
+  </g>
+  <text x="320" y="202" text-anchor="middle" fill="#475569" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" letter-spacing="1.4">AUTHORIZED SOFTWARE ANALYSIS &amp; CLEAN-ROOM WORKSTATION · BY PEERG</text>
+</svg>

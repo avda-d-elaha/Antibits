@@ -1,0 +1,7 @@
+{
+  "name": "sample_app_fixture",
+  "version": "1.0.0",
+  "owner": "Antibits Test Suite (Developer-Owned Benign Fixture)",
+  "environment": "Windows 11 x64",
+  "readOnlyVerification": true
+}

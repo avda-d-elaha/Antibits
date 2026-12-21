@@ -1,0 +1,61 @@
+:root {
+  /* Core OLED Dark Surface Palette (Section 09) */
+  --bg-app: #09090b;
+  --bg-activity-bar: #0c0c0e;
+  --bg-sidebar: #101012;
+  --bg-panel-primary: #141416;
+  --bg-panel-secondary: #19191c;
+  --bg-elevated: #202024;
+  --bg-hover: #25252a;
+
+  /* Borders */
+  --border-subtle: #29292e;
+  --border-focus: var(--accent);
+
+  /* Typography Colors */
+  --text-primary: #f1f1f3;
+  --text-secondary: #a1a1aa;
+  --text-muted: #85858f;
+
+  /* Accent & Status Tokens */
+  --accent: #8b5cf6;
+  --accent-muted: color-mix(in srgb, var(--accent) 16%, transparent);
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-info: #60a5fa;
+
+  /* Typography Families & Scale */
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  --font-size-app: 13px;
+  --font-size-code: 13px;
+
+  /* Layout Metrics */
+  --height-topbar: 40px;
+  --width-activity-bar: 48px;
+  --height-statusbar: 24px;
+
+  /* Motion */
+  --transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-ui: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
