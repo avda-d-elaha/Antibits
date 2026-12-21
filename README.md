@@ -68,7 +68,7 @@ Software engineers, reverse-engineering researchers, and compatibility teams rou
 
 ### Option A — Windows Installer (Recommended)
 1. Download the latest release from **[GitHub Releases](https://github.com/avda-d-elaha/Antibits/releases)**:
-   - **`Antibits_0.1.0_x64-setup.exe`** — Native obsidian graphical installer with **custom install directory picker**, AGPL-3.0 & Legal Disclaimer acceptance, Start Menu/Desktop shortcuts, and WebView2 runtime check.
+   - **`Antibits_0.1.0_x64-setup.exe`** — Native Obsidian graphical installer with **custom install directory picker**, AGPL-3.0 & Legal Disclaimer acceptance, Start Menu/Desktop shortcuts, and WebView2 runtime check.
    - **`Antibits_0.1.0_x64_en-US.msi`** — Standard Windows MSI package for enterprise deployment.
 2. Verify your download against **`CHECKSUMS.sha256`**:
    ```powershell
@@ -109,9 +109,10 @@ npx.cmd tauri build
 
 ## Community & Contributing
 
-Antibits is open-source so developers and researchers everywhere can improve it together.
+Antibits is open-source, so developers and researchers everywhere can improve it together.
 - **Found a bug or have an idea?** Open an issue via our [Issue Templates](https://github.com/avda-d-elaha/Antibits/issues/new/choose).
 - **Want to add an analyzer, toolchain adapter, or UI improvement?** Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a Pull Request!
+- - **Limited tested
 - **Security disclosures:** See [SECURITY.md](SECURITY.md).
 
 ---
