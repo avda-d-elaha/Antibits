@@ -112,7 +112,7 @@ npx.cmd tauri build
 Antibits is open-source, so developers and researchers everywhere can improve it together.
 - **Found a bug or have an idea?** Open an issue via our [Issue Templates](https://github.com/avda-d-elaha/Antibits/issues/new/choose).
 - **Want to add an analyzer, toolchain adapter, or UI improvement?** Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a Pull Request!
-- - **Limited tested
+- Currently in testing.
 - **Security disclosures:** See [SECURITY.md](SECURITY.md).
 
 ---
